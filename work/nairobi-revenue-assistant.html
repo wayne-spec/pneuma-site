@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nairobi City County revenue assistant | Pneuma Labs</title>
+<meta name="description" content="How Pneuma Labs turned Nairobi City County revenue reports in seven Excel layouts into a plain-language assistant on the web and WhatsApp, with read-only, validated queries.">
+<link rel="canonical" href="https://pneumalabs.app/work/nairobi-revenue-assistant.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pneuma Labs">
+<meta property="og:title" content="Nairobi City County revenue assistant | Pneuma Labs">
+<meta property="og:description" content="How Pneuma Labs turned Nairobi City County revenue reports in seven Excel layouts into a plain-language assistant on the web and WhatsApp, with read-only, validated queries.">
+<meta property="og:url" content="https://pneumalabs.app/work/nairobi-revenue-assistant.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B4F4A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#0B4F4A"/><path d="M10 24V8h7a5 5 0 0 1 0 10h-7" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/><circle cx="23" cy="23" r="2" fill="#9ED9CF"/></svg><span>Pneuma Labs</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../work/index.html" aria-current="page">Work</a></li>
+        <li><a href="../products.html">Products</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="case-title">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="../work/index.html">Work</a> / Nairobi City County revenue assistant</p>
+    <p class="eyebrow">Case study · Government · Kenya</p>
+    <h1 id="case-title">Nairobi City County revenue assistant</h1>
+    <p class="lede">Revenue reports in seven Excel layouts, loaded into one database, and an assistant that answers plain-language questions about them on the web and on WhatsApp.</p>
+    <dl class="case-meta"><div><dt>Client</dt><dd>Nairobi City County</dd></div><div><dt>Sector</dt><dd>Government</dd></div><div><dt>Year</dt><dd><span class="num">2026</span></dd></div></dl>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow case-body">
+    <h2>The problem</h2>
+    <p>The county's revenue figures arrived as Excel reports in seven different layouts. Answering a plain question meant working across those files.</p>
+
+    <h2>What we built</h2>
+    <ul>
+      <li>Parsers for all seven report layouts that load the figures into a PostgreSQL database.</li>
+      <li>An AI agent that answers plain-language questions about the revenue data, on the web and on WhatsApp.</li>
+    </ul>
+
+    <h2>How it stays safe and accurate</h2>
+    <ul>
+      <li>The agent can only run validated, read-only <code>SELECT</code> queries. It cannot change data.</li>
+      <li>Those queries run through a PostgreSQL role with the least access the assistant needs.</li>
+      <li>Only whitelisted WhatsApp numbers can use the assistant.</li>
+      <li>We ran several accuracy audits on the answers and fixed double-counting and period-scoping errors.</li>
+      <li>If the main language model is unavailable, the assistant falls back to another one.</li>
+    </ul>
+
+    <h2>Stack</h2>
+    <ul class="stack"><li><span class="tag">Next.js</span></li><li><span class="tag">TypeScript</span></li><li><span class="tag">Supabase / PostgreSQL</span></li><li><span class="tag">NVIDIA NIM LLMs with fallback</span></li><li><span class="tag">Vitest</span></li></ul>
+
+    <h2>Outcome</h2>
+    <p>The assistant is in use at Nairobi City County.</p>
+
+    <p style="margin-top:2.5rem"><a href="../work/index.html">Back to all work</a></p>
+  </div>
+</section>
+<section class="cta-band" id="book" aria-labelledby="book-title">
+  <div class="wrap">
+    <div>
+      <h2 id="book-title">Book a 20-minute call</h2>
+      <p>Tell us which process is costing you time. We will tell you whether AI and automation can help.</p>
+      <p>Booking link: <span class="placeholder">[WAYNE: Google Calendar booking link]</span></p>
+    </div>
+    <div class="actions" style="margin-top:0">
+      <a class="btn btn-primary" href="#book">Book a 20-minute call</a>
+      <a class="btn btn-secondary" href="../contact.html">See contact details</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Pneuma Labs · AI and automation · Nairobi, Kenya · Working with clients worldwide</p>
+    <ul>
+      <li><a href="../work/index.html">Work</a></li>
+      <li><a href="../products.html">Products</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="https://www.linkedin.com/in/waynewilliamsopanja">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
