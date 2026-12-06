@@ -63,13 +63,13 @@ HERO_ART = """<svg class="breath" viewBox="0 0 600 600" role="img" aria-label="T
 
 SERVICES = [
     ("AI agents and automation", "WhatsApp and web assistants that work on your own data, document processing, and multi-agent workflows. The AI proposes and the code decides.",
-     "County revenue assistant · NSE multi-agent research · NGAO · Chat Your Finances",
+     "NSE multi-agent research system · Cerava's WhatsApp assistant",
      '<path d="M8 20c6-8 12-8 16 0s10 8 16 0" /><circle cx="24" cy="20" r="4"/><path d="M8 32c6-6 12-6 16 0s10 6 16 0" opacity=".55"/>'),
     ("Product engineering", "Full-stack software from discovery to deployment, in Next.js, TypeScript, Python, PostgreSQL and Prisma, with the tests that matter.",
-     "Cerava · climate and nature risk toolkit · RICC innovation portal",
+     "Cerava: 90 data models, 63 pages, 120 test files",
      '<rect x="7" y="9" width="34" height="26" rx="2"/><path d="M7 16h34M15 41h18M24 35v6"/>'),
-    ("Data and climate-finance platforms", "Dashboards, data pipelines and risk tools for financial institutions and NGOs, built so non-specialists can use them.",
-     "Climate risk toolkit · banking-industry stress analytics · Africa Climate and Nature Data Platform prototype",
+    ("Data platforms and dashboards", "Dashboards, data pipelines and reporting tools, built so non-specialists can get answers without a data team.",
+     "Cerava reporting · NSE research pipeline",
      '<path d="M8 40V8M8 40h32"/><path d="M14 32l8-9 6 5 10-13"/><circle cx="38" cy="15" r="2.5"/>'),
 ]
 
@@ -78,12 +78,10 @@ STEPS = [("Discovery", "How the work runs today, and where it breaks."), ("Proto
          ("Deploy", "Live on your channels: web, WhatsApp or both."), ("Iterate", "We fix what real use shows and keep it maintained.")]
 
 CASES = [
-    ("/work/county-revenue-assistant", "Government · Kenya", "County revenue assistant",
-     "Revenue reports in seven Excel layouts, loaded into one database and answerable in plain language on the web and WhatsApp.", "In use"),
     ("/work/cerava", "Real estate · Kenya, Uganda, Rwanda, UK", "Cerava",
      "AI and automated property management: billing, receipts, arrears, leases and maintenance.", "Live product"),
-    ("/work/climate-risk-toolkit", "Financial services · Global", "Climate and nature risk toolkit",
-     "An interactive prototype that turns climate-risk frameworks into guided workflows for finance staff.", "Prototype, in review"),
+    ("/work/nse-research-system", "Financial services · Kenya", "NSE multi-agent research system",
+     "Analyst agents, a bull and bear debate, a trader and a risk check, producing a daily research decision.", "Built and sold"),
 ]
 
 
@@ -121,7 +119,7 @@ def page_home():
 
 <section class="sec dark"><div class="wrap gate"><div class="rv"><p class="eyebrow gold">How we keep AI safe</p><h2>AI proposes. Code decides.</h2>
 <p>A model never acts on its own. Its output is checked against a fixed schema and business rules before anything happens. Output that fails the check is thrown away whole, never partly applied.</p>
-<p>On the county revenue assistant, the agent can only run validated, read-only queries through a database role with the least access it needs. On Cerava, every AI output is validated before any action.</p></div>
+<p>On Cerava, every AI output is validated against a schema before any action, maintenance spend waits for approval, and an audit log records what happened and who did it.</p></div>
 <ol class="flow rv" aria-label="How an AI proposal becomes an action">
 <li><span class="mono">1</span><b>Model proposes</b><small>a structured answer or action</small></li>
 <li><span class="mono">2</span><b>Schema check</b><small>wrong shape → discarded</small></li>
@@ -155,14 +153,9 @@ def page_case(path, kicker, title, lead, facts, problem, built, safety_title, sa
 
 
 def page_work():
-    more = [("Government · Nigeria", "RICC innovation portal", "A national platform for Nigeria's Federal Ministry of Education that brings innovators, funders, industry and academia together on projects. It works offline: field agents fill forms with no connection, and the app syncs when they are back online.", "Wayne led frontend development and UI/UX while at ProDG Studios.", '<a class="link" href="https://ricc.education.gov.ng">ricc.education.gov.ng →</a>'),
-            ("Data collection · Kenya", "NGAO", "A WhatsApp-first data-collection platform for last-mile reporting, built for Action Lab. It understands natural language, voice notes, photos and location, in English and Kiswahili. Rolled out, with 3,000+ active users.", "Wayne was the full-stack developer on the ProDG Studios team: he built the engines that run the conversations and connected the backend to the frontend.", ""),
-            ("Financial services · Kenya", "NSE multi-agent research system", "A multi-agent pipeline for Nairobi Securities Exchange research: analyst agents, a bull and bear debate, a trader, a risk check and a decision. It runs daily, tracks its own predictions for accuracy and falls back across four LLM providers.", "Used by analysts in Kenya as decision support. It now belongs to another business.", "")]
-    m = "".join(f"""<article class="more rv"><span class="mono">{k}</span><h3>{t}</h3><p>{d}</p><p class="note">{r}</p>{l}</article>""" for k, t, d, r, l in more)
     return head("Work | Pneuma Labs", "Case studies from Pneuma Labs: government, real estate and financial services.", "/work") + header("/work", True) + f"""
-<section class="hero sub"><div class="wrap"><p class="eyebrow gold">Work</p><h1>What we have built</h1><p class="lead">Case studies from Pneuma Labs, and other systems our founder has built or helped build as part of client teams.</p></div></section>
-<section class="sec"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Case studies</p><h2>Pneuma Labs projects</h2></div><div class="cases">{case_cards()}</div></div></section>
-<section class="sec tint"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">More work</p><h2>Built as part of client teams</h2></div><div class="mores">{m}</div></div></section>""" + CTA + FOOT
+<section class="hero sub"><div class="wrap"><p class="eyebrow gold">Work</p><h1>What we have built</h1><p class="lead">Systems Pneuma Labs has built and runs. More case studies are on the way.</p></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head rv"><p class="eyebrow">Case studies</p><h2>Our work</h2></div><div class="cases">{case_cards()}</div></div></section>""" + CTA + FOOT
 
 
 def page_about():
@@ -171,10 +164,8 @@ def page_about():
 <section class="sec"><div class="wrap cs">
 <div class="cs-block rv"><h2>At Pneuma Labs</h2><p>Wayne founded Pneuma Labs in Nairobi in 2026. He leads technical discovery, solution architecture, engineering delivery and work with clients, and stays hands-on in software engineering, AI integration and product design.</p><p>He has trained technical and non-technical audiences, including AI and automation training for non-technical teams and CEOs.</p></div>
 <div class="cs-block rv"><h2>Background</h2>
-<h3>Senior software engineer, ProDG Studios (UK)</h3><p class="mono dim">Full-time, remote · 2025–2026</p><p>Discovery, solution design, frontend and backend, integrations, QA and delivery. His projects included:</p>
-<ul class="ticks"><li>The RICC innovation portal for Nigeria's Federal Ministry of Education, where he led frontend development and UI/UX.</li><li>An upgrade of the trademark registry for Nigeria's Federal Ministry of Industry, Trade and Investment, rebuilding its registration and administration workflows.</li><li>NGAO, a WhatsApp-first data-collection platform, where he was the full-stack developer.</li><li>MessageHeard, a multi-tenant platform for producing AI-generated video, where he built the backend and UI and trained the custom image models.</li></ul>
-<h3>Technical analyst and partner, Climate Shapers Africa</h3><p>Joined as a data scientist, promoted to technical analyst, now a partner. His work includes the research and publishing pipeline for the Kenya Climate and Nature Directory, with human review before anything is published, and climate-stress exposure analytics for banks.</p>
-<h3>Climate and nature risk toolkit</h3><p>As a consultant, he built the <a href="/work/climate-risk-toolkit">prototype of an interactive climate and nature risk toolkit</a> for a UK development finance institution.</p></div>
+<h3>Senior software engineer, ProDG Studios (UK)</h3><p class="mono dim">Full-time, remote · 2025–2026</p><p>Discovery, solution design, frontend and backend, integrations, QA and delivery on government and financial platforms.</p>
+<h3>Technical analyst and partner, Climate Shapers Africa</h3><p>Joined as a data scientist, promoted to technical analyst, now a partner.</p></div>
 <div class="cs-block rv"><h2>Education</h2><p>Wayne studies part-time for a Bachelor of Business Information Technology at Strathmore University (2024–2027), with a Grade A average, alongside three years of production work. He also holds a Diploma in Business Information Technology from Strathmore.</p>
 <div class="chips"><span class="chip">Computer Hacking Forensic Investigator (EC-Council)</span><span class="chip">Google Cybersecurity Certificate</span><span class="chip">Full-Stack Development (Simplilearn)</span><span class="chip">Project Management (Simplilearn)</span></div><p>He works in English and Swahili.</p></div>
 </div></section>""" + CTA + FOOT
@@ -203,16 +194,6 @@ PAGES = {
     "about.html": page_about,
     "contact.html": page_contact,
     "404.html": page_404,
-    "work/county-revenue-assistant.html": lambda: page_case(
-        "/work/county-revenue-assistant", "Case study · Government · Kenya", "County revenue assistant",
-        "Revenue reports in seven Excel layouts, loaded into one database, and an assistant that answers plain-language questions about them on the web and on WhatsApp.",
-        [("Client", "A Kenyan county government"), ("Sector", "Government"), ("Year", "2026")],
-        "The county's revenue figures arrived as Excel reports in seven different layouts. Answering a plain question meant working across those files.",
-        ["Parsers for all seven report layouts that load the figures into a PostgreSQL database.", "An AI agent that answers plain-language questions about the revenue data, on the web and on WhatsApp."],
-        "How it stays safe and accurate",
-        ["The agent can only run validated, read-only SELECT queries. It cannot change data.", "Those queries run through a PostgreSQL role with the least access the assistant needs.", "Only whitelisted WhatsApp numbers can use the assistant.", "We ran several accuracy audits on the answers and fixed double-counting and period-scoping errors.", "If the main language model is unavailable, the assistant falls back to another one."],
-        ["Next.js", "TypeScript", "Supabase / PostgreSQL", "NVIDIA NIM LLMs with fallback", "Vitest"],
-        "<p>The assistant is in use at the county.</p>"),
     "work/cerava.html": lambda: page_case(
         "/work/cerava", "Case study · Real estate · Kenya, Uganda, Rwanda, UK", "Cerava",
         "An AI and automated property-management system. Invoicing, billing, tenant receipts and maintenance run on their own, and landlords get reports instead of doing the tasks.",
@@ -223,16 +204,16 @@ PAGES = {
         ["AI proposes, code decides: AI output is validated against a schema before any action is taken.", "An audit log records what happened and who did it.", "Vendor approvals sit in front of maintenance spend.", "Error monitoring with Sentry and nightly backups."],
         ["PostgreSQL", "Prisma", "Clerk", "Docker", "Render", "Sentry", "Resend", "Twilio", "Paystack"],
         "<p>Development finished in September 2026. Cerava has users in Kenya, Uganda, Rwanda and the UK.</p><p>We trained five CEOs in Rwanda, including property owners and their CTOs, to use it. We maintain it after launch.</p>"),
-    "work/climate-risk-toolkit.html": lambda: page_case(
-        "/work/climate-risk-toolkit", "Case study · Financial services · Global", "Climate and nature risk toolkit",
-        "An interactive prototype of a climate and nature risk-assessment and disclosure toolkit for financial institutions, built for a UK development finance institution.",
-        [("Client", "A UK development finance institution"), ("Sector", "Financial services"), ("Status", "Prototype, in review")],
-        "Climate and nature risk frameworks are complex. The toolkit has to let finance staff who are not climate specialists assess risk and prepare disclosures.",
-        ["23 modules and 20 guided workbenches.", "A maturity assessment and rapid climate screening.", "A financed-emissions calculator and stress-test calculators.", "Linked records for institutions, clients, projects and portfolios.", "CSV import, PDF, Excel and Word exports, and admin analytics."],
-        "How it stays clear and consistent",
-        ["The frameworks are turned into guided workflows, so staff follow steps rather than read a methodology.", "Institutions, clients, projects and portfolios are linked records, so each one is entered once and used across modules."],
-        ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL"],
-        "<p>Our founder built the prototype as a consultant to the client. It is in review with the client.</p>"),
+    "work/nse-research-system.html": lambda: page_case(
+        "/work/nse-research-system", "Case study · Financial services · Kenya", "NSE multi-agent research system",
+        "A multi-agent pipeline for Nairobi Securities Exchange research that runs every day and tracks its own accuracy.",
+        [("Built by", "Pneuma Labs"), ("Sector", "Financial services"), ("Status", "Sold to another business")],
+        "Equity research on the Nairobi Securities Exchange takes analysts hours of reading and argument for every decision. The system does that groundwork daily.",
+        ["Analyst agents that research each stock.", "A bull and bear debate between agents before any view is formed.", "A trader agent, then a separate risk check, then a final decision.", "Daily scheduled runs that record every prediction and score its accuracy over time.", "Fallback across four LLM providers, so a single outage does not stop the run."],
+        "How it stays honest",
+        ["Every prediction is logged and scored for accuracy.", "A separate risk check sits between the trader agent and the decision.", "It was used as decision support for analysts."],
+        ["Multi-agent pipeline", "Four LLM providers with fallback", "Daily scheduled runs"],
+        "<p>Analysts in Kenya used it as decision support. The system has since been sold to another business.</p>"),
 }
 
 if __name__ == "__main__":
