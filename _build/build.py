@@ -63,7 +63,7 @@ HERO_ART = """<svg class="breath" viewBox="0 0 600 600" role="img" aria-label="T
 
 SERVICES = [
     ("AI agents and automation", "WhatsApp and web assistants that work on your own data, document processing, and multi-agent workflows. The AI proposes and the code decides.",
-     "Nairobi City County revenue assistant · NSE multi-agent research · NGAO · Chat Your Finances",
+     "County revenue assistant · NSE multi-agent research · NGAO · Chat Your Finances",
      '<path d="M8 20c6-8 12-8 16 0s10 8 16 0" /><circle cx="24" cy="20" r="4"/><path d="M8 32c6-6 12-6 16 0s10 6 16 0" opacity=".55"/>'),
     ("Product engineering", "Full-stack software from discovery to deployment, in Next.js, TypeScript, Python, PostgreSQL and Prisma, with the tests that matter.",
      "Cerava · climate and nature risk toolkit · RICC innovation portal",
@@ -78,7 +78,7 @@ STEPS = [("Discovery", "How the work runs today, and where it breaks."), ("Proto
          ("Deploy", "Live on your channels: web, WhatsApp or both."), ("Iterate", "We fix what real use shows and keep it maintained.")]
 
 CASES = [
-    ("/work/nairobi-revenue-assistant", "Government · Kenya", "Nairobi City County revenue assistant",
+    ("/work/county-revenue-assistant", "Government · Kenya", "County revenue assistant",
      "Revenue reports in seven Excel layouts, loaded into one database and answerable in plain language on the web and WhatsApp.", "In use"),
     ("/work/cerava", "Real estate · Kenya, Uganda, Rwanda, UK", "Cerava",
      "AI and automated property management: billing, receipts, arrears, leases and maintenance.", "Live product"),
@@ -203,16 +203,16 @@ PAGES = {
     "about.html": page_about,
     "contact.html": page_contact,
     "404.html": page_404,
-    "work/nairobi-revenue-assistant.html": lambda: page_case(
-        "/work/nairobi-revenue-assistant", "Case study · Government · Kenya", "Nairobi City County revenue assistant",
+    "work/county-revenue-assistant.html": lambda: page_case(
+        "/work/county-revenue-assistant", "Case study · Government · Kenya", "County revenue assistant",
         "Revenue reports in seven Excel layouts, loaded into one database, and an assistant that answers plain-language questions about them on the web and on WhatsApp.",
-        [("Client", "Nairobi City County"), ("Sector", "Government"), ("Year", "2026")],
+        [("Client", "A Kenyan county government"), ("Sector", "Government"), ("Year", "2026")],
         "The county's revenue figures arrived as Excel reports in seven different layouts. Answering a plain question meant working across those files.",
         ["Parsers for all seven report layouts that load the figures into a PostgreSQL database.", "An AI agent that answers plain-language questions about the revenue data, on the web and on WhatsApp."],
         "How it stays safe and accurate",
         ["The agent can only run validated, read-only SELECT queries. It cannot change data.", "Those queries run through a PostgreSQL role with the least access the assistant needs.", "Only whitelisted WhatsApp numbers can use the assistant.", "We ran several accuracy audits on the answers and fixed double-counting and period-scoping errors.", "If the main language model is unavailable, the assistant falls back to another one."],
         ["Next.js", "TypeScript", "Supabase / PostgreSQL", "NVIDIA NIM LLMs with fallback", "Vitest"],
-        "<p>The assistant is in use at Nairobi City County.</p>"),
+        "<p>The assistant is in use at the county.</p>"),
     "work/cerava.html": lambda: page_case(
         "/work/cerava", "Case study · Real estate · Kenya, Uganda, Rwanda, UK", "Cerava",
         "An AI and automated property-management system. Invoicing, billing, tenant receipts and maintenance run on their own, and landlords get reports instead of doing the tasks.",
